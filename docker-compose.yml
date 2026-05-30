@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  intelliagent:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./uploaded_docs:/app/uploaded_docs
+      - ./data:/app/data
+    env_file:
+      - .env
+    restart: unless-stopped
